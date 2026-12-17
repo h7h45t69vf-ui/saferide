@@ -82,7 +82,7 @@ nav button.active{color:#315fc0}
 <option>Kakak</option>
 <option>Sahabat</option>
 </select>
-<button class="primary" onclick="shareLocation()">Mulai berbagi (simulasi)</button>
+<button onclick="bagikanLokasi()">Bagikan Lokasi</button>
 <p id="locationResult" class="small"></p>
 </div>
 </section>
@@ -186,6 +186,39 @@ document.addEventListener("click", function(event) {
     }
   }
 }, true);
+</script>
+  
+<script>
+function bagikanLokasi() {
+  if (!navigator.geolocation) {
+    alert("Browser tidak mendukung fitur lokasi.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(posisi) {
+      const lat = posisi.coords.latitude;
+      const lon = posisi.coords.longitude;
+
+      const link = "https://www.google.com/maps?q=" + lat + "," + lon;
+
+      alert("Lokasi berhasil ditemukan!");
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Lokasi SafeRide",
+          text: "Ini lokasi saya:",
+          url: link
+        });
+      } else {
+        prompt("Salin tautan lokasi ini:", link);
+      }
+    },
+    function() {
+      alert("Izin lokasi ditolak atau lokasi tidak tersedia.");
+    }
+  );
+}
 </script>
 </body>
 </html>
