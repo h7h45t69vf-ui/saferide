@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeRide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5fa;color:#17233c}
+header{background:#17345f;color:white;padding:28px 20px;border-radius:0 0 24px 24px}
+header h1{margin:8px 0}
+main{max-width:650px;margin:auto;padding:18px 18px 100px}
+.card{background:white;padding:18px;border-radius:16px;margin:14px 0;box-shadow:0 3px 12px #0000000c}
+.muted{color:#77839a;line-height:1.5}
+.notice{background:#e5efff;padding:14px;border-radius:12px;font-size:13px;line-height:1.5}
+button{border:0;border-radius:11px;padding:13px;font-weight:bold;font-size:15px;cursor:pointer}
+.blue{background:#315fa8;color:white;width:100%;margin-top:10px}
+.red{background:#e8444e;color:white}
+.sos{display:block;width:145px;height:145px;border-radius:50%;font-size:25px;margin:25px auto}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #d5dce7;border-radius:9px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 2px;box-shadow:0 -3px 15px #0002}
+nav button{background:white;color:#315fa8;font-size:12px;padding:8px 4px}
+.item{padding:12px 0;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<header>
+<small>TRANSPORTASI ONLINE</small>
+<h1>🛡️ SafeRide</h1>
+<p>Perjalanan lebih aman dan nyaman.</p>
+</header>
+<main>
+<div class="notice"><b>Prototype tugas kuliah.</b> Semua fitur masih simulasi. Tidak terhubung ke layanan darurat, GPS langsung, atau platform transportasi.</div>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>Selamat datang di SafeRide!</h2>
+<p class="muted">Sistem informasi untuk membantu meningkatkan keamanan dan kenyamanan penumpang perempuan.</p>
+<button class="blue" onclick="show('sos')">Buka SOS</button>
+</div>
+<div class="card">
+<h3>🚕 Perjalanan aktif</h3>
+<p>Pengemudi: Budi Santoso</p>
+<p>Kendaraan: AB 3000 AA</p>
+<p>Rute: Kampus → Rumah</p>
+<small class="muted">Data contoh</small>
+</div>
+<div class="card">
+<h3>Fitur SafeRide</h3>
+<p>🆘 Tombol SOS</p>
+<p>📍 Berbagi lokasi</p>
+<p>☎️ Kontak darurat</p>
+<p>📝 Laporan kejadian</p>
+<p>🕘 Riwayat aktivitas</p>
+</div>
+</section>
+
+<section id="sos" class="page">
+<div class="card">
+<h2>🆘 Bantuan SOS</h2>
+<p class="muted">Tekan untuk menjalankan simulasi bantuan.</p>
+<button class="red sos" onclick="sos()">SOS</button>
+<p class="muted">Tidak menghubungi polisi atau layanan darurat sungguhan.</p>
+<div id="sosResult"></div>
+</div>
+</section>
+
+<section id="lokasi" class="page">
+<div class="card">
+<h2>📍 Berbagi lokasi</h2>
+<label>Pilih kontak terpercaya</label>
+<select id="target">
+<option>Ibu</option><option>Kakak</option><option>Sahabat</option>
+</select>
+<button class="blue" onclick="lokasi()">Bagikan lokasi (simulasi)</button>
+<div id="lokasiResult"></div>
+</div>
+</section>
+
+<section id="kontak" class="page">
+<div class="card">
+<h2>☎️ Kontak darurat</h2>
+<div id="daftarKontak">
+<div class="item"><b>Ibu</b><p class="muted">08xx-xxxx-xxxx</p></div>
+<div class="item"><b>Kakak</b><p class="muted">08xx-xxxx-xxxx</p></div>
+</div>
+<label>Nama kontak</label>
+<input id="nama" placeholder="Nama">
+<label>Nomor telepon</label>
+<input id="nomor" placeholder="Nomor telepon">
+<button class="blue" onclick="tambahKontak()">Tambah kontak</button>
+</div>
+</section>
+
+<section id="laporan" class="page">
+<div class="card">
+<h2>📝 Laporan kejadian</h2>
+<label>Platform</label>
+<select id="platform"><option>Gojek</option><option>Grab</option><option>Lainnya</option></select>
+<label>Nomor kendaraan</label>
+<input id="plat" placeholder="Contoh: AB 1234 CD">
+<label>Kategori kejadian</label>
+<select id="kategori">
+<option>Perilaku tidak nyaman</option>
+<option>Pelecehan verbal</option>
+<option>Pelanggaran privasi</option>
+<option>Ancaman keselamatan</option>
+<option>Lainnya</option>
+</select>
+<label>Ceritakan kejadian</label>
+<textarea id="cerita" rows="4" placeholder="Tuliskan kronologi..."></textarea>
+<button class="blue" onclick="lapor()">Kirim laporan simulasi</button>
+<div id="hasilLaporan"></div>
+</div>
+</section>
+
+<section id="riwayat" class="page">
+<div class="card">
+<h2>🕘 Riwayat aktivitas</h2>
+<div id="riwayatList" class="muted">Belum ada aktivitas.</div>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">⌂<br>Beranda</button>
+<button onclick="show('sos')">🛡️<br>SOS</button>
+<button onclick="show('lokasi')">📍<br>Lokasi</button>
+<button onclick="show('kontak')">☎️<br>Kontak</button>
+<button onclick="show('laporan')">📝<br>Laporan</button>
+<button onclick="show('riwayat')">🕘<br>Riwayat</button>
+</nav>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function catat(teks){
+ let el=document.getElementById('riwayatList');
+ if(el.innerText==='Belum ada aktivitas.')el.innerHTML='';
+ let p=document.createElement('div');p.className='item';
+ p.textContent=teks+' • '+new Date().toLocaleString('id-ID');
+ el.prepend(p);
+}
+function sos(){
+ if(confirm('Jalankan simulasi SOS?')){
+ document.getElementById('sosResult').innerText='Simulasi SOS berhasil dijalankan.';
+ catat('Simulasi SOS');
+ alert('Ini hanya simulasi, bantuan tidak benar-benar dikirim.');
+ }
+}
+function lokasi(){
+ let nama=document.getElementById('target').value;
+ document.getElementById('lokasiResult').innerText='Simulasi berbagi lokasi kepada '+nama+'. Lokasi tidak benar-benar dibagikan.';
+ catat('Simulasi berbagi lokasi kepada '+nama);
+}
+function tambahKontak(){
+ let nama=document.getElementById('nama').value.trim();
+ let nomor=document.getElementById('nomor').value.trim();
+ if(!nama||!nomor){alert('Lengkapi nama dan nomor.');return;}
+ let div=document.createElement('div');div.className='item';
+ let b=document.createElement('b');b.textContent=nama;
+ let p=document.createElement('p');p.className='muted';p.textContent=nomor;
+ div.append(b,p);document.getElementById('daftarKontak').append(div);
+ document.getElementById('nama').value='';
+ document.getElementById('nomor').value='';
+ catat('Menambahkan kontak '+nama);
+}
+function lapor(){
+ let cerita=document.getElementById('cerita').value.trim();
+ if(!cerita){alert('Ceritakan kejadian terlebih dahulu.');return;}
+ let kategori=document.getElementById('kategori').value;
+ let platform=document.getElementById('platform').value;
+ let plat=document.getElementById('plat').value;
+ let p=document.createElement('p');
+ p.textContent=kategori+' • '+platform+' • '+(plat||'Nomor kendaraan tidak diisi')+' • '+cerita;
+ document.getElementById('hasilLaporan').append(p);
+ document.getElementById('cerita').value='';
+ catat('Membuat laporan: '+kategori);
+ alert('Laporan simulasi berhasil dicatat.');
+}
+</script>
+</body>
+</html>
