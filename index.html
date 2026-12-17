@@ -312,6 +312,7 @@ function tambahKontak() {
 }
 </script>
   
+
 <section id="riwayatPerjalanan">
   <h2>Riwayat Perjalanan</h2>
   <p>Catat perjalananmu di SafeRide.</p>
@@ -330,6 +331,58 @@ function tambahKontak() {
 
   <div id="daftarRiwayat"></div>
 </section>
+
+<script>
+function tampilkanRiwayat() {
+  const data = JSON.parse(
+    localStorage.getItem("riwayatSafeRide") || "[]"
+  );
+
+  const daftar = document.getElementById("daftarRiwayat");
+  daftar.replaceChildren();
+
+  data.forEach(function(item) {
+    const kartu = document.createElement("div");
+    const detail = document.createElement("p");
+
+    detail.textContent =
+      item.tanggal + " | " + item.jemput +
+      " → " + item.tujuan + " | Status: Dicatat";
+
+    kartu.appendChild(detail);
+    daftar.appendChild(kartu);
+  });
+}
+
+function tambahRiwayat() {
+  const jemput = document.getElementById("titikJemput").value.trim();
+  const tujuan = document.getElementById("tujuan").value.trim();
+  const tanggal = document.getElementById("tanggalPerjalanan").value;
+
+  if (!jemput || !tujuan || !tanggal) {
+    alert("Lengkapi semua data perjalanan.");
+    return;
+  }
+
+  const data = JSON.parse(
+    localStorage.getItem("riwayatSafeRide") || "[]"
+  );
+
+  data.unshift({jemput, tujuan, tanggal});
+
+  localStorage.setItem("riwayatSafeRide", JSON.stringify(data));
+
+  document.getElementById("titikJemput").value = "";
+  document.getElementById("tujuan").value = "";
+  document.getElementById("tanggalPerjalanan").value = "";
+
+  tampilkanRiwayat();
+  alert("Riwayat perjalanan berhasil dicatat.");
+}
+
+tampilkanRiwayat();
+</script>
+
 
 <script>
 function tampilkanRiwayat() {
