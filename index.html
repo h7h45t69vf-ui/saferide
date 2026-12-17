@@ -220,5 +220,47 @@ function bagikanLokasi() {
   );
 }
 </script>
+  
+<script>
+function kirimLaporan() {
+  const jenis = document.getElementById("jenisLaporan").value;
+  const kronologi = document.getElementById("kronologi").value;
+  const waktu = document.getElementById("waktuLaporan").value;
+
+  if (!jenis || !kronologi || !waktu) {
+    alert("Mohon lengkapi semua data laporan.");
+    return;
+  }
+
+  alert("Laporan berhasil dibuat sebagai simulasi SafeRide. Data belum dikirim ke pihak berwenang.");
+
+  document.getElementById("formLaporan").reset();
+}
+</script>
+  
+<section>
+  <h2>Laporan Pelecehan</h2>
+
+  <form id="formLaporan" onsubmit="event.preventDefault(); kirimLaporan();">
+
+    <label>Jenis Kejadian</label>
+    <select id="jenisLaporan" required>
+      <option value="">Pilih kejadian</option>
+      <option>Pelecehan verbal</option>
+      <option>Perilaku tidak pantas</option>
+      <option>Ancaman atau intimidasi</option>
+      <option>Lainnya</option>
+    </select>
+
+    <label>Waktu Kejadian</label>
+    <input type="datetime-local" id="waktuLaporan" required>
+
+    <label>Kronologi Kejadian</label>
+    <textarea id="kronologi" placeholder="Ceritakan kejadian..." required></textarea>
+
+    <button type="submit">Kirim Laporan</button>
+
+  </form>
+</section>
 </body>
 </html>
