@@ -165,5 +165,28 @@ document.getElementById('reportResult').textContent=
 "Laporan simulasi berhasil dicatat pada tampilan ini. Tidak dikirim ke pihak lain.";
 }
 </script>
+  
+<script>
+document.addEventListener("click", function(event) {
+  const tombol = event.target.closest("button");
+
+  if (!tombol) return;
+
+  if (tombol.innerText.toUpperCase().includes("SOS")) {
+    event.preventDefault();
+
+    const yakin = confirm(
+      "Apakah kamu sedang membutuhkan bantuan?"
+    );
+
+    if (yakin) {
+      alert(
+        "Simulasi SOS berhasil! Permintaan bantuan telah dicatat."
+      );
+    }
+  }
+}, true);
+</script>
+
 </body>
 </html>
