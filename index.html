@@ -262,5 +262,54 @@ function kirimLaporan() {
 
   </form>
 </section>
+  
+<section id="kontakDarurat">
+  <h2>Kontak Darurat</h2>
+  <p>Tambahkan orang yang dapat dihubungi saat keadaan darurat.</p>
+
+  <input id="namaKontak" type="text"
+    placeholder="Nama kontak">
+
+  <input id="nomorKontak" type="tel"
+    placeholder="Nomor telepon">
+
+  <button onclick="tambahKontak()">
+    Tambahkan Kontak
+  </button>
+
+  <div id="daftarKontak"></div>
+</section>
+
+<script>
+function tambahKontak() {
+  const nama = document.getElementById("namaKontak").value.trim();
+  const nomor = document.getElementById("nomorKontak").value.trim();
+
+  if (!nama || !nomor) {
+    alert("Isi nama dan nomor telepon terlebih dahulu.");
+    return;
+  }
+
+  if (!/^[0-9+()\-\s]{6,20}$/.test(nomor)) {
+    alert("Format nomor telepon belum benar.");
+    return;
+  }
+
+  const item = document.createElement("div");
+  const judul = document.createElement("p");
+  const tombol = document.createElement("a");
+
+  judul.textContent = nama + " - " + nomor;
+  tombol.textContent = "Hubungi";
+  tombol.href = "tel:" + nomor.replace(/[^0-9+]/g, "");
+
+  item.appendChild(judul);
+  item.appendChild(tombol);
+  document.getElementById("daftarKontak").appendChild(item);
+
+  document.getElementById("namaKontak").value = "";
+  document.getElementById("nomorKontak").value = "";
+}
+</script>
 </body>
 </html>
